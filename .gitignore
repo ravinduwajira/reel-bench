@@ -1,0 +1,8 @@
+# Personal data: stays on this PC
+.window/
+channels.json
+settings.json
+app.log
+.port
+__pycache__/
+*.pyc
