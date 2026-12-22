@@ -18,11 +18,21 @@ If you are Claude Code setting this up for someone, do these steps on their Wind
 3. **Node.js** (LTS) for the render scripts: `winget install OpenJS.NodeJS.LTS`.
 4. **Clone this repo** into the user's home folder:
    `git clone <this repo's URL> "$HOME\ReelBench"`
-5. **Install the animation skills.** The quick styles come from a public skills repo that must sit in
-   the home folder:
-   `git clone https://github.com/artemnovitckii/claude-animation-skills "$HOME\claude-animation-skills"`
-   Then follow that repo's README (its `install.sh` / docs) to install its dependencies.
-6. **Make a desktop shortcut** that runs
+5. **Install the skills:** from the repo folder run
+   `powershell -ExecutionPolicy Bypass -File .\install.ps1`.
+   It clones the public animation skills (`artemnovitckii/claude-animation-skills`) into `~\claude-animation-skills`
+   with this repo's improved `stick-figure` on top, copies this repo's `skills\` (documentary, finish,
+   motivation, short-story, sinhala, upload) into `~\claude-video-skills\`, clones the story skills
+   (`fahniazz/claude-shorts-skills`, `zakariaf/cinecode`), and links them all into `~\.claude\skills\`.
+   Then read each skill's SKILL.md / README and install the tools it needs (Node packages, Python packages, ffmpeg).
+6. **Install the remaining skills from their official sources** (they are other people's projects, so they
+   are not copied here). Put them where Reel Bench and the skills expect them, then link each skill folder
+   into `~\.claude\skills\`:
+   - explainroo (`vincentsch/explainroo`): `~\claude-video-skills\explainroo\explainroo`
+   - HyperFrames skills incl. `style-sampling` (`heygen-com/hyperframes`): `~\claude-video-skills\hyperframes\<skill>`
+   - Remotion skills incl. `remotion-create` (`remotion-dev`): `~\claude-video-skills\remotion\<skill>`
+   - Manim skills incl. `manim-composer`: `~\claude-video-skills\manim\<skill>`
+7. **Make a desktop shortcut** that runs
    `pythonw.exe "%USERPROFILE%\ReelBench\ReelBench.pyw"` with "Start in" set to `%USERPROFILE%\ReelBench`
    and the icon `icon.ico`. Or just double-click `ReelBench.pyw`.
 
@@ -33,9 +43,13 @@ The app only lists styles whose skills it finds on the PC:
 - `~/claude-animation-skills/skills/<name>/build.py`: quick styles (graph, map route, exploded view,
   low-poly, block build, flat space and others).
 - `~/.claude/skills/<name>/SKILL.md`: the longer styles (stick-figure, short-story, documentary,
-  motivation and others). These are separate Claude Code skills and are **not** in this repo; a style
-  whose skill is missing is simply hidden.
-- `~/claude-video-skills/finish/tools/finish.py`: the optional finishing pass after a render.
+  motivation and others). A style whose skill is missing is simply hidden.
+- `~/claude-video-skills/finish/tools/finish.py`: the finishing pass after a render.
+
+The sound library (`~/claude-video-skills/library/`) is not in the repo: `/finish` fills it on demand with
+CC0 sounds (`audio.py find`) and composes music by code, keeping a licence record for every file.
+
+`skills/stick-figure` is a modified version of the MIT-licensed skill by Artem Novitckii (see its `LICENSE-upstream`).
 
 ## Your data
 

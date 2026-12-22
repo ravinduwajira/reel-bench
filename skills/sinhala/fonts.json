@@ -1,0 +1,6 @@
+[
+  { "family": "Noto Sans Sinhala", "src": "assets/fonts/NotoSansSinhala-Regular.ttf", "weight": 400 },
+  { "family": "Noto Sans Sinhala", "src": "assets/fonts/NotoSansSinhala-Bold.ttf", "weight": 700 },
+  { "family": "Noto Serif Sinhala", "src": "assets/fonts/NotoSerifSinhala-Regular.ttf", "weight": 400 },
+  { "family": "Noto Serif Sinhala", "src": "assets/fonts/NotoSerifSinhala-Bold.ttf", "weight": 700 }
+]

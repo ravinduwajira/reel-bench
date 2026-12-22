@@ -1,0 +1,18 @@
+{
+  "extends": "midnight",
+  "name": "documentary-si",
+  "dark": true,
+  "bg": "#0d0f12",
+  "ink": "#EDE6D6",
+  "muted": "#a39c8e",
+  "surface": "#1a1d22",
+  "accent": "yellow",
+  "colors": { "yellow": "#D9A441", "red": "#C0503A" },
+  "fonts": {
+    "display": { "family": "Noto Serif Sinhala", "weight": 700 },
+    "body": { "family": "Noto Sans Sinhala", "weight": 400 }
+  },
+  "background": "plain",
+  "transition": "fade",
+  "music": "calm"
+}
